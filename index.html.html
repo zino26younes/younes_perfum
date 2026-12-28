@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Younes Parfums | عطور فاخرة بلمسة ملكية - توصيل 69 ولاية</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo, Tajawal & Cinzel / Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Tajawal:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: "#070709",
+            charcoal: "#111115",
+            gold: {
+              DEFAULT: "#d4af37",
+              light: "#f3d982",
+              dark: "#997a15",
+            },
+          },
+          fontFamily: {
+            arabic: ["Cairo", "Tajawal", "sans-serif"],
+            luxury: ["Cinzel", "Playfair Display", "serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #070709;
+      color: #f4f4f5;
+      font-family: "Cairo", "Tajawal", sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070709;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #f3d982, #d4af37, #8a6b14);
+      border-radius: 999px;
+    }
+
+    /* Brushed Champagne Gold Text & Surfaces */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #fff1be 0%, #f3d982 35%, #d4af37 70%, #997a15 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .bg-gold-gradient {
+      background: linear-gradient(135deg, #f3d982 0%, #d4af37 55%, #b38c1b 100%);
+    }
+
+    .glass-panel {
+      background: rgba(17, 17, 21, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-panel:hover {
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 22px 55px -16px rgba(212, 175, 55, 0.25);
+    }
+
+    /* Cinematic Ambient Orbs */
+    @keyframes orbDrift1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(40px, -30px) scale(1.1); }
+    }
+    @keyframes orbDrift2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-35px, 28px) scale(1.14); }
+    }
+    .orb-1 { animation: orbDrift1 14s ease-in-out infinite; }
+    .orb-2 { animation: orbDrift2 18s ease-in-out infinite; }
+
+    /* Hero Bottle Float */
+    @keyframes bottleFloat {
+      0%, 100% { transform: translateY(0) rotateY(0deg); }
+      50% { transform: translateY(-14px) rotateY(6deg); }
+    }
+    .bottle-float {
+      animation: bottleFloat 5.5s ease-in-out infinite;
+    }
+
+    /* Reel Fade Transition */
+    .reel-fade {
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reel-fade.is-switching {
+      opacity: 0;
+      transform: scale(0.95) translateY(8px);
+    }
+
+    /* Infinite Luxury Marquee */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 30s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle Canvas Particles */
+    #mist-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.45;
+    }
+
+    /* Toast */
+    #toast {
+      transform: translateY(130%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #toast.show {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="relative selection:bg-gold selection:text-obsidian">
+
+  <!-- Animated Golden Perfume Mist Canvas -->
+  <canvas id="mist-canvas"></canvas>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-obsidian/75 backdrop-blur-xl border-b border-gold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Emblem -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-full bg-gradient-to-br from-gold-light/20 to-gold/5 border border-gold/70 flex items-center justify-center shadow-[0_0_22px_rgba(212,175,55,0.28)] group-hover:scale-105 transition">
+          <span class="font-luxury font-bold text-gold text-sm tracking-widest">YP</span>
+        </div>
+        <div>
+          <span class="block font-luxury font-bold text-lg tracking-widest text-gold-gradient leading-none">Younes Parfums</span>
+          <span class="block text-[10px] tracking-[0.22em] text-zinc-400 uppercase mt-1">@younes.parfums • DZ</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-zinc-300">
+        <a href="#catalog" class="hover:text-gold transition">العطور</a>
+        <a href="#pack-builder" class="hover:text-gold transition">الباقات</a>
+        <a href="#reviews" class="hover:text-gold transition">آراء الزبائن</a>
+        <a href="#pack-builder" class="text-gold-light hover:text-gold transition">اطلب الآن</a>
+      </nav>
+
+      <!-- Cart Trigger -->
+      <button
+        id="open-cart-btn"
+        aria-label="فتح سلة المشتريات"
+        class="relative flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-zinc-900/90 border border-gold/45 hover:border-gold hover:shadow-[0_0_22px_rgba(212,175,55,0.3)] transition active:scale-95"
+      >
+        <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <span class="hidden sm:inline text-sm font-bold text-gold-light">السلة</span>
+        <span
+          id="cart-badge"
+          class="absolute -top-1.5 -left-1.5 min-w-[22px] h-[22px] px-1 rounded-full bg-gold text-obsidian text-xs font-black flex items-center justify-center shadow-lg"
+        >0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- 1. Hero Section (Interactive Video-Like Reel Showcase) -->
+    <section id="hero" class="relative min-h-[92vh] flex items-center pt-28 pb-16 overflow-hidden">
+      <div class="orb-1 absolute -top-24 right-[-10%] w-[460px] h-[460px] rounded-full bg-gold/15 blur-[120px] pointer-events-none"></div>
+      <div class="orb-2 absolute bottom-[-10%] left-[-8%] w-[420px] h-[420px] rounded-full bg-amber-600/12 blur-[130px] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Headline & CTA -->
+        <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-gold/10 border border-gold/35 text-gold-light text-xs sm:text-sm font-bold">
+            <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+            <span>توصيل لجميع الولايات 🚚 (69 wilaya)</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.2] tracking-tight">
+            حضورك يسبقك..
+            <span class="text-gold-gradient block mt-1">مع أفخم العطور الرجالية</span>
+          </h1>
+
+          <p class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            اكتشف أقوى العطور الشتوية والأصلية المطلوبة في الجزائر عند
+            <span class="text-gold-light font-bold">Younes Parfums</span>.
+            ثبات وفوحان يدوم طوال اليوم، أسعار تنافسية، وباقات اقتصادية توصل حتى لباب دارك.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a
+              href="#catalog"
+              class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gold-gradient text-obsidian font-extrabold text-base shadow-[0_12px_32px_-6px_rgba(212,175,55,0.48)] hover:brightness-110 hover:scale-[1.02] transition active:scale-95 text-center"
+            >
+              تصفح العطور
+            </a>
+            <a
+              href="#pack-builder"
+              class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-zinc-900/90 border border-gold/45 text-gold-light font-bold text-base hover:bg-gold/10 transition active:scale-95 text-center"
+            >
+              عروض الباقات (Packs) ✨
+            </a>
+          </div>
+
+          <!-- Stats Bar -->
+          <div class="pt-6 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 border-t border-zinc-800/80">
+            <div>
+              <p class="text-2xl font-extrabold text-gold font-luxury">2,952+</p>
+              <p class="text-xs text-zinc-400">متابع وفي</p>
+            </div>
+            <div>
+              <p class="text-2xl font-extrabold text-gold font-luxury">1900 دج</p>
+              <p class="text-xs text-zinc-400">ابتداءً من</p>
+            </div>
+            <div>
+              <p class="text-2xl font-extrabold text-gold font-luxury">69</p>
+              <p class="text-xs text-zinc-400">ولاية للتوصيل</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Reel Showcase Card -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-[380px]">
+            <div class="absolute inset-0 bg-gold/20 rounded-[2.6rem] blur-3xl scale-90"></div>
+            <div class="relative glass-panel rounded-[2.6rem] p-6 sm:p-7 border-gold/35">
+              <!-- Reel Progress Bars -->
+              <div class="grid grid-cols-3 gap-2 mb-4" id="reel-progress-bars">
+                <div class="h-1 rounded-full bg-zinc-800 overflow-hidden"><div class="reel-bar h-full bg-gold w-0 transition-all duration-100"></div></div>
+                <div class="h-1 rounded-full bg-zinc-800 overflow-hidden"><div class="reel-bar h-full bg-gold w-0 transition-all duration-100"></div></div>
+                <div class="h-1 rounded-full bg-zinc-800 overflow-hidden"><div class="reel-bar h-full bg-gold w-0 transition-all duration-100"></div></div>
+              </div>
+
+              <!-- Reel Top Bar -->
+              <div class="flex items-center justify-between text-xs mb-3">
+                <span id="reel-badge" class="px-3 py-1 rounded-full bg-gold/15 border border-gold/35 text-gold font-bold">الأكثر طلباً 🔥</span>
+                <div class="flex items-center gap-2">
+                  <button id="reel-toggle-btn" title="تشغيل / إيقاف" class="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-700 hover:border-gold text-gold-light flex items-center justify-center transition">
+                    <span id="reel-toggle-icon">❚❚</span>
+                  </button>
+                  <button id="reel-next-btn" title="التالي" class="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-700 hover:border-gold text-gold-light flex items-center justify-center transition">
+                    ‹
+                  </button>
+                </div>
+              </div>
+
+              <!-- Reel Animated Content -->
+              <div id="reel-content" class="reel-fade text-center">
+                <div id="reel-media-wrap" class="my-4 h-56 flex items-center justify-center bottle-float"></div>
+                <h3 id="reel-title" class="font-luxury text-2xl font-bold text-gold-light tracking-wide">Le Male Elixir</h3>
+                <p id="reel-subtitle" class="text-xs text-zinc-400 mt-1">Jean Paul Gaultier • الذهبي الشهير</p>
+                <div class="mt-4 flex items-center justify-between bg-zinc-950/70 border border-zinc-800 rounded-2xl px-4 py-3">
+                  <span id="reel-price" class="text-xl font-black text-gold">1900 دج</span>
+                  <button
+                    id="reel-order-btn"
+                    class="px-5 py-2 rounded-xl bg-gold-gradient text-obsidian text-xs font-extrabold hover:brightness-110 transition active:scale-95"
+                  >
+                    أضف للسلة
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infinite Luxury Marquee -->
+    <div class="border-y border-gold/20 bg-zinc-950/90 py-3.5 overflow-hidden select-none">
+      <div class="animate-marquee text-gold-light text-sm font-bold tracking-wide">
+        <div class="flex items-center gap-10 px-5">
+          <span>✦ باقة 2 عطور بـ 2900 دج</span>
+          <span>✦ باقة 3 عطور بـ 3900 دج</span>
+          <span>✦ باقة 4 عطور بـ 4900 دج</span>
+          <span>✦ توصيل 69 ولاية</span>
+          <span>✦ الدفع عند الاستلام</span>
+          <span>✦ ثبات وفوحان مضمون</span>
+        </div>
+        <div class="flex items-center gap-10 px-5">
+          <span>✦ باقة 2 عطور بـ 2900 دج</span>
+          <span>✦ باقة 3 عطور بـ 3900 دج</span>
+          <span>✦ باقة 4 عطور بـ 4900 دج</span>
+          <span>✦ توصيل 69 ولاية</span>
+          <span>✦ الدفع عند الاستلام</span>
+          <span>✦ ثبات وفوحان مضمون</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Interactive Catalog Section -->
+    <section id="catalog" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+        <span class="text-gold text-xs font-bold tracking-[0.25em] uppercase">Collection Royale</span>
+        <h2 class="text-3xl sm:text-4xl font-black mt-2">
+          العطور <span class="text-gold-gradient">المشهورة</span>
+        </h2>
+        <p class="text-zinc-400 mt-3 text-sm sm:text-base">
+          اختر عطرك المفضل من القائمة الأكثر مبيعاً في الجزائر بأسعار مدروسة وجودة ترضي ذوقك.
+        </p>
+      </div>
+
+      <!-- Filter Pills -->
+      <div id="filter-pills" class="flex flex-wrap items-center justify-center gap-2.5 mb-12 reveal">
+        <button data-filter="all" class="filter-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-gold text-obsidian transition">
+          الكل
+        </button>
+        <button data-filter="luxury_copy" class="filter-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-gold/50 transition">
+          عطور فاخرة / كوبي أصلية (1900 دج)
+        </button>
+        <button data-filter="original" class="filter-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-gold/50 transition">
+          العطور الأصلية (4600 دج)
+        </button>
+        <button data-filter="winter" class="filter-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-gold/50 transition">
+          باقات شتوية
+        </button>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- 3. Interactive Pack / Bundle Builder -->
+    <section id="pack-builder" class="py-20 bg-zinc-950/75 border-y border-gold/15 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <span class="text-gold text-xs font-bold tracking-[0.25em] uppercase">Les Packs Disponibles</span>
+          <h2 class="text-3xl sm:text-4xl font-black mt-2">
+            صمم باكتك <span class="text-gold-gradient">بنفسك</span>
+          </h2>
+          <p class="text-zinc-400 mt-3 text-sm sm:text-base">
+            اختر حجم الباقة، حدد العطور التي تعجبك، واستفد من تخفيض فوري يوصل حتى 2700 دج!
+          </p>
+        </div>
+
+        <!-- Tier Cards -->
+        <div id="pack-tiers" class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10 reveal"></div>
+
+        <!-- Visual Picker Area -->
+        <div class="glass-panel rounded-[2rem] p-6 sm:p-8 border-gold/30 reveal">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-zinc-800">
+            <div>
+              <h3 class="text-xl font-extrabold text-gold-light">
+                اختيار العطور للباك
+                <span id="pack-count-badge" class="mr-2 px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-sm">0 / 2</span>
+              </h3>
+              <p id="pack-hint" class="text-xs text-zinc-400 mt-1">انقر على العطور بالأسفل لملء الباقة</p>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div class="text-left">
+                <span class="block text-[11px] text-zinc-400">سعر الباك</span>
+                <span id="pack-price-display" class="text-2xl font-black text-gold-gradient">2900 دج</span>
+              </div>
+              <button
+                id="add-pack-btn"
+                disabled
+                class="px-6 py-3.5 rounded-2xl bg-gold-gradient text-obsidian font-extrabold text-sm disabled:opacity-35 disabled:cursor-not-allowed hover:brightness-110 transition active:scale-95 whitespace-nowrap"
+              >
+                أضف الباك للسلة
+              </button>
+            </div>
+          </div>
+
+          <!-- Selectable Perfumes Grid -->
+          <div id="pack-perfumes-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Social Proof / Instagram DM Style Reviews -->
+    <section id="reviews" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-gold text-xs font-bold tracking-[0.25em] uppercase">Retour Clients</span>
+        <h2 class="text-3xl sm:text-4xl font-black mt-2">
+          آراء <span class="text-gold-gradient">زبائننا</span>
+        </h2>
+        <p class="text-zinc-400 mt-2 text-sm">رسائل حقيقية من زبائن Younes Parfums عبر إنستغرام</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Review 1 -->
+        <div class="glass-panel rounded-3xl p-6 reveal">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-zinc-800/80">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center font-luxury font-bold text-gold text-xs">RY</div>
+              <div>
+                <p class="text-sm font-bold text-white" dir="ltr">@rx_yasso</p>
+                <p class="text-[11px] text-zinc-400">Le Male Elixir</p>
+              </div>
+            </div>
+            <span class="text-gold text-xs">★★★★★</span>
+          </div>
+          <div class="rounded-2xl rounded-tr-sm bg-zinc-900/90 border border-zinc-800 p-4 text-sm text-zinc-200 leading-relaxed">
+            "سلعة وسومة ومعاملة الله يبارك، ريحة لافاني تتشم من بعيد!"
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="glass-panel rounded-3xl p-6 reveal">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-zinc-800/80">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center font-luxury font-bold text-gold text-xs">AN</div>
+              <div>
+                <p class="text-sm font-bold text-white" dir="ltr">@amir_nadji_</p>
+                <p class="text-[11px] text-zinc-400">Le Male Elixir</p>
+              </div>
+            </div>
+            <span class="text-gold text-xs">★★★★★</span>
+          </div>
+          <div class="rounded-2xl rounded-tr-sm bg-zinc-900/90 border border-zinc-800 p-4 text-sm text-zinc-200 leading-relaxed">
+            "لعزيز راهي لحقت لاكوموند، ربي يحفظك، حاجة فريمو شابة!"
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="glass-panel rounded-3xl p-6 reveal">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-zinc-800/80">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center font-luxury font-bold text-gold text-xs">KD</div>
+              <div>
+                <p class="text-sm font-bold text-white" dir="ltr">@karim_dz16</p>
+                <p class="text-[11px] text-zinc-400">Pack 3 عطور</p>
+              </div>
+            </div>
+            <span class="text-gold text-xs">★★★★★</span>
+          </div>
+          <div class="rounded-2xl rounded-tr-sm bg-zinc-900/90 border border-zinc-800 p-4 text-sm text-zinc-200 leading-relaxed">
+            "الباك تاع 3900 دج فيه ثبات رهيب وفخامة، التوصيل وصل في يومين."
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-gold/20 bg-zinc-950 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-right">
+      <div>
+        <h3 class="font-luxury text-2xl font-bold text-gold-gradient">Younes Parfums</h3>
+        <p class="text-zinc-400 text-sm mt-1">Livraison 69 wilaya 🚚 • الدفع عند الاستلام</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="https://instagram.com/younes.parfums" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-zinc-900 border border-gold/30 text-gold-light text-sm font-bold hover:border-gold transition">
+          @younes.parfums
+        </a>
+        <a href="https://instagram.com/younes.accessories" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-zinc-900 border border-zinc-700 text-zinc-300 text-sm font-bold hover:border-gold/50 transition">
+          @younes.accessories
+        </a>
+      </div>
+    </div>
+    <p class="text-center text-zinc-600 text-xs mt-8">
+      © 2026 Younes Parfums. جميع الحقوق محفوظة.
+    </p>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div id="quick-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg glass-panel rounded-[2rem] p-6 sm:p-8 border-gold/40">
+      <button id="close-modal-btn" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-zinc-900 text-zinc-300 hover:text-gold flex items-center justify-center">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart & WhatsApp Checkout Drawer -->
+  <div id="cart-overlay" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
+  <aside
+    id="cart-drawer"
+    class="fixed top-0 left-0 z-50 h-full w-full max-w-md bg-[#0c0c10] border-r border-gold/30 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col"
+  >
+    <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
+      <div>
+        <h2 class="text-xl font-extrabold text-gold-light">سلة المشتريات</h2>
+        <p class="text-xs text-zinc-400">أكمل معلوماتك لإرسال الطلب عبر واتساب</p>
+      </div>
+      <button id="close-cart-btn" class="w-10 h-10 rounded-full bg-zinc-900 text-zinc-300 hover:text-gold flex items-center justify-center transition">✕</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <div id="cart-items-list" class="space-y-3"></div>
+
+      <div id="empty-cart-box" class="text-center py-12 text-zinc-500">
+        <p class="text-4xl mb-3">🛍️</p>
+        <p class="font-bold text-zinc-300">السلة فارغة حالياً</p>
+        <p class="text-xs mt-1">أضف عطوراً أو صمم باكتك الخاصة</p>
+      </div>
+
+      <!-- Checkout Form -->
+      <form id="checkout-form" class="hidden space-y-3 pt-4 border-t border-zinc-800">
+        <h3 class="text-sm font-bold text-gold">معلومات التوصيل</h3>
+        <input id="cust-name" type="text" required placeholder="الاسم الكامل" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-gold outline-none text-sm text-white" />
+        <input id="cust-phone" type="tel" required placeholder="رقم الهاتف (05/06/07...)" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-gold outline-none text-sm text-white" />
+        <select id="cust-wilaya" required class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-gold outline-none text-sm text-white"></select>
+        <input id="cust-commune" type="text" required placeholder="البلدية / العنوان" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-gold outline-none text-sm text-white" />
+        <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+          <label class="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 cursor-pointer has-[:checked]:border-gold has-[:checked]:bg-gold/10">
+            <input type="radio" name="delivery-type" value="توصيل للمنزل" checked class="accent-gold" />
+            <span>توصيل للمنزل</span>
+          </label>
+          <label class="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 cursor-pointer has-[:checked]:border-gold has-[:checked]:bg-gold/10">
+            <input type="radio" name="delivery-type" value="مكتب Stop Desk" class="accent-gold" />
+            <span>مكتب Stop Desk</span>
+          </label>
+        </div>
+      </form>
+    </div>
+
+    <div id="cart-footer" class="hidden p-5 border-t border-zinc-800 bg-zinc-950/90 space-y-3">
+      <div class="flex items-center justify-between text-xs text-zinc-400">
+        <span>المجموع الفرعي</span>
+        <span id="cart-subtotal">0 دج</span>
+      </div>
+      <div class="flex items-center justify-between text-xs text-zinc-400">
+        <span>سعر التوصيل</span>
+        <span class="text-gold-light">يُحدد حسب الولاية</span>
+      </div>
+      <div class="flex items-center justify-between text-lg font-black pt-2 border-t border-zinc-800">
+        <span>الإجمالي</span>
+        <span id="cart-total" class="text-gold-gradient">0 دج</span>
+      </div>
+      <button id="whatsapp-submit-btn" class="w-full py-4 rounded-2xl bg-gold-gradient text-obsidian font-extrabold text-sm sm:text-base shadow-[0_10px_25px_rgba(212,175,55,0.35)] hover:brightness-110 transition active:scale-95">
+        تأكيد الطلب عبر واتساب 📲
+      </button>
+    </div>
+  </aside>
+
+  <!-- Floating WhatsApp Quick Button -->
+  <a
+    id="floating-wa-btn"
+    href="#"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="تواصل عبر واتساب"
+    class="fixed bottom-5 left-5 z-40 w-14 h-14 rounded-full bg-gold-gradient text-obsidian shadow-[0_10px_30px_rgba(212,175,55,0.45)] flex items-center justify-center hover:scale-110 transition active:scale-95"
+  >
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+    </svg>
+  </a>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-5 py-3.5 rounded-2xl bg-zinc-900 border border-gold text-gold-light text-sm font-bold shadow-2xl flex items-center gap-2">
+    <span class="text-gold">✓</span>
+    <span id="toast-msg">تمت الإضافة للسلة</span>
+  </div>
+
+  <!-- Centralized Configuration & App Logic -->
+  <script>
+    /**
+     * ================================================================
+     *  CONFIG — عدّل معلومات المتجر، الروابط، الأسعار، والصور هنا
+     * ================================================================
+     */
+    const CONFIG = {
+      storeName: "Younes Parfums",
+      instagramHandle: "@younes.parfums",
+      whatsappNumber: "213550000000", // رقم الواتساب بصيغة دولية بدون +
+      deliveryInfo: "التوصيل متوفر لجميع الولايات (58 wilaya) — الدفع عند الاستلام",
+      packTiers: [
+        { id: "pack-2", count: 2, label: "Pack 2 عطور", price: 2900, save: 900, tag: "الأكثر اختياراً" },
+        { id: "pack-3", count: 3, label: "Pack 3 عطور", price: 3900, save: 1800, tag: "توفير كبير 🔥" },
+        { id: "pack-4", count: 4, label: "Pack 4 عطور", price: 4900, save: 2700, tag: "أفضل قيمة 👑" },
+      ],
+      perfumes: [
+        {
+          id: "le-male-elixir",
+          name: "Le Male Elixir",
+          brand: "Jean Paul Gaultier",
+          subtitle: "الذهبي الشهير",
+          price: 1900,
+          category: "luxury_copy",
+          isWinter: true,
+          featured: true,
+          badge: "الأكثر طلباً 🔥",
+          notes: ["فانيليا", "عسل", "تونكا", "خزامى"],
+          image: "https://fimgs.net/mdimg/perfume/375x500.81642.jpg",
+          bottleType: "torso",
+          primaryColor: "#d4af37",
+          secondaryColor: "#78530c",
+          stripeColor: "#14110b",
+        },
+        {
+          id: "le-male-parfum",
+          name: "Le Male Le Parfum",
+          brand: "Jean Paul Gaultier",
+          subtitle: "الأسود الملكي",
+          price: 1900,
+          category: "luxury_copy",
+          isWinter: true,
+          featured: false,
+          badge: "شتوي ❄️",
+          notes: ["هيل", "فانيليا", "عنبر", "أخشاب"],
+          image: "https://fimgs.net/mdimg/perfume/375x500.61856.jpg",
+          bottleType: "torso",
+          primaryColor: "#1c1c20",
+          secondaryColor: "#0a0a0c",
+          stripeColor: "#d4af37",
+        },
+        {
+          id: "swy-intensely",
+          name: "Stronger With You Intensely",
+          brand: "Emporio Armani",
+          subtitle: "شتوي دافئ وجذاب",
+          price: 1900,
+          category: "luxury_copy",
+          isWinter: true,
+          featured: true,
+          badge: "شتوي • ثبات عالي",
+          notes: ["فانيليا", "كراميل", "قرفة", "عنبر"],
+          image: "https://fimgs.net/mdimg/perfume/375x500.52802.jpg",
+          bottleType: "square",
+          primaryColor: "#c86d1f",
+          secondaryColor: "#5e2906",
+          stripeColor: "#27272a",
+        },
+        {
+          id: "erba-pura",
+          name: "Erba Pura",
+          brand: "Xerjoff",
+          subtitle: "النسخة الأصلية / الأزرق المخملي",
+          price: 4600,
+          category: "original",
+          isWinter: false,
+          featured: true,
+          badge: "أصلي 👑",
+          notes: ["فواكه", "حمضيات", "مسك أبيض", "فانيليا"],
+          image: "https://fimgs.net/mdimg/perfume/375x500.55157.jpg",
+          bottleType: "xerjoff",
+          primaryColor: "#0d6e8a",
+          secondaryColor: "#063b4c",
+          stripeColor: "#f3d982",
+        },
+        {
+          id: "1-million",
+          name: "1 Million",
+          brand: "Paco Rabanne",
+          subtitle: "السبيكة الذهبية",
+          price: 2390,
+          category: "luxury_copy",
+          isWinter: true,
+          featured: false,
+          badge: "ثبات عالي",
+          notes: ["قرفة", "جلد", "عنبر", "يوسفي"],
+          image: "https://fimgs.net/mdimg/perfume/375x500.3747.jpg",
+          bottleType: "bar",
+          primaryColor: "#e2b93b",
+          secondaryColor: "#8c6812",
+          stripeColor: "#b91c1c",
+        },
+        {
+          id: "dior-sauvage",
+          name: "Sauvage",
+          brand: "Dior",
+          subtitle: "الكلاسيكي القوي",
+          price: 1900,
+          category: "luxury_copy",
+          isWinter: false,
+          featured: false,
+          badge: "كلاسيكي",
+          notes: ["برغموت", "فلفل", "أمبروكسان"],
+          image: "https://fimgs.net/mdimg/perfume/375x500.31861.jpg",
+          bottleType: "cylinder",
+          primaryColor: "#1e293b",
+          secondaryColor: "#090b10",
+          stripeColor: "#94a3b8",
+        },
+        {
+          id: "lahab",
+          name: "لهب (Lahab)",
+          brand: "Lattafa",
+          subtitle: "الشرقي الفاخر",
+          price: 2900,
+          category: "luxury_copy",
+          isWinter: true,
+          featured: false,
+          badge: "شرقي فاخر",
+          notes: ["عود", "عنبر", "توابل", "مسك"],
+          // ضع رابط الصورة المحلية هنا لاحقاً إن أردت، مثلاً: "./images/lahab.jpg"
+          image: "",
+          bottleType: "royal",
+          primaryColor: "#b8860b",
+          secondaryColor: "#3f2e05",
+          stripeColor: "#f3d982",
+        },
+        {
+          id: "valentino-roma",
+          name: "Uomo Born in Roma",
+          brand: "Valentino",
+          subtitle: "عصري وأنيق",
+          price: 1900,
+          category: "luxury_copy",
+          isWinter: true,
+          featured: false,
+          badge: "جديد",
+          notes: ["معادن", "زنجبيل", "نجيل الهند", "خشب"],
+          image: "https://fimgs.net/mdimg/perfume/375x500.55963.jpg",
+          bottleType: "studs",
+          primaryColor: "#1e1b24",
+          secondaryColor: "#0c0a0f",
+          stripeColor: "#d946ef",
+        },
+      ],
+    };
+
+    // 58 Algerian Wilayas
+    const WILAYAS = [
+      "01 - أدرار", "02 - الشلف", "03 - الأغواط", "04 - أم البواقي", "05 - باتنة",
+      "06 - بجاية", "07 - بسكرة", "08 - بشار", "09 - البليدة", "10 - البويرة",
+      "11 - تمنراست", "12 - تبسة", "13 - تلمسان", "14 - تيارت", "15 - تيزي وزو",
+      "16 - الجزائر العاصمة", "17 - الجلفة", "18 - جيجل", "19 - سطيف", "20 - سعيدة",
+      "21 - سكيكدة", "22 - سيدي بلعباس", "23 - عنابة", "24 - قالمة", "25 - قسنطينة",
+      "26 - المدية", "27 - مستغانم", "28 - المسيلة", "29 - معسكر", "30 - ورقلة",
+      "31 - وهران", "32 - البيض", "33 - إليزي", "34 - برج بوعريريج", "35 - بومرداس",
+      "36 - الطارف", "37 - تندوف", "38 - تيسمسيلت", "39 - الوادي", "40 - خنشلة",
+      "41 - سوق أهراس", "42 - تيبازة", "43 - ميلة", "44 - عين الدفلى", "45 - النعامة",
+      "46 - عين تموشنت", "47 - غرداية", "48 - غليزان", "49 - تيميمون", "50 - برج باجي مختار",
+      "51 - أولاد جلال", "52 - بني عباس", "53 - عين صالح", "54 - عين قزام", "55 - تقرت",
+      "56 - جانت", "57 - المغير", "58 - المنيعة",
+    ];
+
+    // Custom Iconic SVG Perfume Bottle Fallback Renderer
+    function renderBottleSVG(p, sizeClass = "w-32 h-40") {
+      const gid = `g_${p.id}_${Math.floor(Math.random() * 9999)}`;
+      if (p.bottleType === "torso") {
+        return `
+          <svg viewBox="0 0 120 170" class="${sizeClass} drop-shadow-[0_16px_25px_rgba(0,0,0,0.7)]">
+            <defs>
+              <linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="${p.secondaryColor}"/>
+                <stop offset="45%" stop-color="${p.primaryColor}"/>
+                <stop offset="100%" stop-color="${p.secondaryColor}"/>
+              </linearGradient>
+            </defs>
+            <rect x="49" y="8" width="22" height="18" rx="4" fill="#d4af37"/>
+            <path d="M40 30 Q60 22 80 30 L88 64 Q82 88 76 112 Q84 134 78 156 Q60 164 42 156 Q36 134 44 112 Q38 88 32 64 Z" fill="url(#${gid})" stroke="${p.stripeColor}" stroke-width="1.5"/>
+            <path d="M36 52 Q60 58 84 52 M38 70 Q60 76 82 70 M42 88 Q60 94 78 88 M44 106 Q60 112 76 106 M42 124 Q60 130 78 124" stroke="${p.stripeColor}" stroke-width="3.2" fill="none" opacity="0.85"/>
+          </svg>
+        `;
+      }
+      if (p.bottleType === "xerjoff") {
+        return `
+          <svg viewBox="0 0 120 170" class="${sizeClass} drop-shadow-[0_16px_25px_rgba(13,110,138,0.45)]">
+            <defs>
+              <linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="${p.secondaryColor}"/>
+                <stop offset="50%" stop-color="${p.primaryColor}"/>
+                <stop offset="100%" stop-color="${p.secondaryColor}"/>
+              </linearGradient>
+            </defs>
+            <path d="M46 12 L74 12 L68 38 L52 38 Z" fill="#f3d982"/>
+            <path d="M32 46 Q60 36 88 46 Q98 92 84 152 Q60 162 36 152 Q22 92 32 46 Z" fill="url(#${gid})" stroke="#f3d982" stroke-width="1.5"/>
+            <rect x="44" y="84" width="32" height="36" rx="4" fill="#d4af37" opacity="0.9"/>
+            <text x="60" y="106" text-anchor="middle" fill="#070709" font-family="Cinzel, serif" font-size="14" font-weight="800">X</text>
+          </svg>
+        `;
+      }
+      if (p.bottleType === "bar") {
+        return `
+          <svg viewBox="0 0 120 170" class="${sizeClass} drop-shadow-[0_16px_25px_rgba(212,175,55,0.4)]">
+            <defs>
+              <linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f3d982"/>
+                <stop offset="55%" stop-color="${p.primaryColor}"/>
+                <stop offset="100%" stop-color="${p.secondaryColor}"/>
+              </linearGradient>
+            </defs>
+            <rect x="28" y="18" width="64" height="140" rx="12" fill="url(#${gid})" stroke="#fff1be" stroke-width="1.5"/>
+            <rect x="44" y="48" width="32" height="44" rx="6" fill="#070709" opacity="0.22"/>
+            <rect x="52" y="56" width="16" height="28" rx="4" fill="${p.stripeColor}"/>
+            <text x="60" y="128" text-anchor="middle" fill="#070709" font-family="Cinzel, serif" font-size="10" font-weight="800">1 MILLION</text>
+          </svg>
+        `;
+      }
+      if (p.bottleType === "cylinder") {
+        return `
+          <svg viewBox="0 0 120 170" class="${sizeClass} drop-shadow-[0_16px_25px_rgba(0,0,0,0.8)]">
+            <defs>
+              <linearGradient id="${gid}" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="${p.secondaryColor}"/>
+                <stop offset="65%" stop-color="${p.primaryColor}"/>
+                <stop offset="100%" stop-color="#334155"/>
+              </linearGradient>
+            </defs>
+            <rect x="44" y="14" width="32" height="34" rx="4" fill="#111115" stroke="#64748b" stroke-width="1"/>
+            <rect x="30" y="48" width="60" height="108" rx="12" fill="url(#${gid})" stroke="#475569" stroke-width="1.2"/>
+            <text x="60" y="110" text-anchor="middle" fill="#e2e8f0" font-family="Cinzel, serif" font-size="8" font-weight="700">SAUVAGE</text>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 120 170" class="${sizeClass} drop-shadow-[0_16px_25px_rgba(0,0,0,0.75)]">
+          <defs>
+            <linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${p.primaryColor}"/>
+              <stop offset="100%" stop-color="${p.secondaryColor}"/>
+            </linearGradient>
+          </defs>
+          <rect x="42" y="14" width="36" height="28" rx="6" fill="#27272a" stroke="#d4af37" stroke-width="1"/>
+          <rect x="24" y="44" width="72" height="112" rx="16" fill="url(#${gid})" stroke="${p.stripeColor}" stroke-width="1.4"/>
+          <rect x="36" y="76" width="48" height="44" rx="6" fill="#09090b" opacity="0.82" stroke="#d4af37" stroke-width="0.8"/>
+          <text x="60" y="102" text-anchor="middle" fill="#f3d982" font-family="Cinzel, serif" font-size="9" font-weight="700">YP</text>
+        </svg>
+      `;
+    }
+
+    // Unified Studio Photo + Resilient SVG Fallback Renderer
+    function renderBottleMedia(p, variant = "card") {
+      const sizeClass =
+        variant === "reel"
+          ? "w-44 h-56"
+          : variant === "modal"
+          ? "w-44 h-56 mx-auto"
+          : variant === "pack"
+          ? "w-12 h-14"
+          : "w-36 h-44 mx-auto";
+
+      const fallbackSvg = renderBottleSVG(p, sizeClass);
+
+      if (!p.image) {
+        return `<div class="flex items-center justify-center">${fallbackSvg}</div>`;
+      }
+
+      const paddingClass = variant === "pack" ? "p-1 rounded-lg" : "p-2 rounded-xl";
+      return `
+        <div class="flex items-center justify-center">
+          <img
+            src="${p.image}"
+            alt="${p.name} - ${p.brand}"
+            loading="lazy"
+            class="${sizeClass} object-contain ${paddingClass} bg-white/95 shadow-lg transition-transform duration-500 group-hover:scale-105"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div style="display:none;" class="items-center justify-center">
+            ${fallbackSvg}
+          </div>
+        </div>
+      `;
+    }
+
+    // App State
+    let activeFilter = "all";
+    let selectedPackTier = CONFIG.packTiers[0];
+    let selectedPackItems = [];
+    let cart = [];
+
+    // Populate Wilayas
+    document.getElementById("cust-wilaya").innerHTML = WILAYAS.map(
+      (w) => `<option value="${w}">${w}</option>`
+    ).join("");
+
+    // Floating WhatsApp Link
+    document.getElementById("floating-wa-btn").href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(
+      "مرحباً Younes Parfums، أريد الاستفسار عن العطور المتوفرة."
+    )}`;
+
+    // --- 1. Hero Interactive Reel ---
+    const reelItems = CONFIG.perfumes.filter((p) => p.featured);
+    let reelIndex = 0;
+    let reelPlaying = true;
+    let reelProgress = 0;
+    const REEL_DURATION = 4500;
+
+    function showReelItem(idx) {
+      const item = reelItems[idx];
+      const wrap = document.getElementById("reel-content");
+      wrap.classList.add("is-switching");
+      setTimeout(() => {
+        document.getElementById("reel-badge").textContent = item.badge;
+        document.getElementById("reel-media-wrap").innerHTML = renderBottleMedia(item, "reel");
+        document.getElementById("reel-title").textContent = item.name;
+        document.getElementById("reel-subtitle").textContent = `${item.brand} • ${item.subtitle}`;
+        document.getElementById("reel-price").textContent = `${item.price.toLocaleString()} دج`;
+        document.getElementById("reel-order-btn").onclick = () => addSingleToCart(item.id);
+        wrap.classList.remove("is-switching");
+      }, 240);
+    }
+
+    function updateReelBars() {
+      const bars = document.querySelectorAll(".reel-bar");
+      bars.forEach((b, i) => {
+        if (i < reelIndex) b.style.width = "100%";
+        else if (i === reelIndex) b.style.width = `${reelProgress}%`;
+        else b.style.width = "0%";
+      });
+    }
+
+    setInterval(() => {
+      if (!reelPlaying) return;
+      reelProgress += (100 / REEL_DURATION) * 100;
+      if (reelProgress >= 100) {
+        reelProgress = 0;
+        reelIndex = (reelIndex + 1) % reelItems.length;
+        showReelItem(reelIndex);
+      }
+      updateReelBars();
+    }, 100);
+
+    document.getElementById("reel-toggle-btn").onclick = () => {
+      reelPlaying = !reelPlaying;
+      document.getElementById("reel-toggle-icon").textContent = reelPlaying ? "❚❚" : "▶";
+    };
+    document.getElementById("reel-next-btn").onclick = () => {
+      reelProgress = 0;
+      reelIndex = (reelIndex + 1) % reelItems.length;
+      showReelItem(reelIndex);
+      updateReelBars();
+    };
+    showReelItem(0);
+
+    // --- 2. Catalog Rendering ---
+    function renderCatalog() {
+      const grid = document.getElementById("products-grid");
+      const filtered = CONFIG.perfumes.filter((p) => {
+        if (activeFilter === "all") return true;
+        if (activeFilter === "winter") return p.isWinter;
+        return p.category === activeFilter;
+      });
+
+      grid.innerHTML = filtered
+        .map(
+          (p) => `
+          <article class="group glass-panel rounded-3xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="relative rounded-2xl bg-gradient-to-b from-zinc-900 to-[#0a0a0d] border border-zinc-800/80 p-2 mb-4 overflow-hidden">
+                <span class="z-10 absolute top-3 right-3 px-2.5 py-1 rounded-full bg-obsidian/80 backdrop-blur border border-gold/40 text-gold text-[10px] font-bold">
+                  ${p.badge}
+                </span>
+                ${renderBottleMedia(p, "card")}
+              </div>
+
+              <p class="text-[11px] font-luxury text-gold/80 tracking-wider">${p.brand}</p>
+              <h3 class="font-luxury text-lg font-bold text-white mt-0.5">${p.name}</h3>
+              <p class="text-xs text-zinc-400 mt-0.5">${p.subtitle}</p>
+
+              <div class="flex flex-wrap gap-1.5 my-3">
+                ${p.notes
+                  .map(
+                    (n) => `<span class="px-2 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-[10px] text-zinc-300">${n}</span>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-zinc-800/80">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xl font-black text-gold">${p.price.toLocaleString()} دج</span>
+                <button onclick="openQuickView('${p.id}')" class="text-xs font-bold text-zinc-400 hover:text-gold transition">
+                  عرض سريع
+                </button>
+              </div>
+              <button
+                onclick="addSingleToCart('${p.id}')"
+                class="w-full py-3 rounded-xl bg-gold-gradient text-obsidian font-extrabold text-xs sm:text-sm hover:brightness-110 transition active:scale-95"
+              >
+                أضف للسلة
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    document.querySelectorAll(".filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pill").forEach((b) => {
+          b.classList.remove("bg-gold", "text-obsidian");
+          b.classList.add("bg-zinc-900", "text-zinc-300", "border", "border-zinc-800");
+        });
+        btn.classList.add("bg-gold", "text-obsidian");
+        btn.classList.remove("bg-zinc-900", "text-zinc-300", "border", "border-zinc-800");
+        activeFilter = btn.dataset.filter;
+        renderCatalog();
+      });
+    });
+
+    // Quick View Modal
+    const quickModal = document.getElementById("quick-modal");
+    function openQuickView(id) {
+      const p = CONFIG.perfumes.find((x) => x.id === id);
+      document.getElementById("modal-body").innerHTML = `
+        <div class="text-center">
+          <div class="mb-4">${renderBottleMedia(p, "modal")}</div>
+          <p class="font-luxury text-xs text-gold tracking-widest">${p.brand}</p>
+          <h3 class="font-luxury text-2xl font-bold text-gold-light mt-1">${p.name}</h3>
+          <p class="text-sm text-zinc-400 mt-1">${p.subtitle}</p>
+          <div class="flex flex-wrap justify-center gap-2 my-4">
+            ${p.notes.map((n) => `<span class="px-3 py-1 rounded-full bg-gold/10 border border-gold/30 text-gold-light text-xs font-bold">${n}</span>`).join("")}
+          </div>
+          <p class="text-3xl font-black text-gold mb-5">${p.price.toLocaleString()} دج</p>
+          <button onclick="addSingleToCart('${p.id}'); closeQuickView();" class="w-full py-3.5 rounded-2xl bg-gold-gradient text-obsidian font-extrabold hover:brightness-110 transition">
+            أضف للسلة الآن
+          </button>
+        </div>
+      `;
+      quickModal.classList.remove("hidden");
+      quickModal.classList.add("flex");
+    }
+    function closeQuickView() {
+      quickModal.classList.add("hidden");
+      quickModal.classList.remove("flex");
+    }
+    document.getElementById("close-modal-btn").onclick = closeQuickView;
+    quickModal.addEventListener("click", (e) => {
+      if (e.target === quickModal) closeQuickView();
+    });
+
+    // --- 3. Interactive Pack Builder ---
+    function renderPackBuilder() {
+      document.getElementById("pack-tiers").innerHTML = CONFIG.packTiers
+        .map((t) => {
+          const active = t.id === selectedPackTier.id;
+          return `
+            <button
+              onclick="selectPackTier('${t.id}')"
+              class="text-right p-5 rounded-3xl border transition ${
+                active
+                  ? "bg-gradient-to-l from-gold/20 to-zinc-900 border-gold shadow-[0_10px_30px_-10px_rgba(212,175,55,0.4)]"
+                  : "bg-zinc-900/70 border-zinc-800 hover:border-gold/40"
+              }"
+            >
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-extrabold text-lg text-white">${t.label}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-gold/15 text-gold text-[10px] font-bold">${t.tag}</span>
+              </div>
+              <p class="text-3xl font-black text-gold-gradient">${t.price.toLocaleString()} دج</p>
+              <p class="text-xs text-emerald-400 font-bold mt-1">توفير ${t.save.toLocaleString()} دج</p>
+            </button>
+          `;
+        })
+        .join("");
+
+      document.getElementById("pack-count-badge").textContent = `${selectedPackItems.length} / ${selectedPackTier.count}`;
+      document.getElementById("pack-price-display").textContent = `${selectedPackTier.price.toLocaleString()} دج`;
+      const addPackBtn = document.getElementById("add-pack-btn");
+      addPackBtn.disabled = selectedPackItems.length !== selectedPackTier.count;
+      document.getElementById("pack-hint").textContent =
+        selectedPackItems.length === selectedPackTier.count
+          ? "باكتك جاهزة! اضغط على (أضف الباك للسلة)"
+          : `اختر ${selectedPackTier.count - selectedPackItems.length} عطور أخرى لإكمال الباقة`;
+
+      const packEligible = CONFIG.perfumes.filter((p) => p.category !== "original");
+      document.getElementById("pack-perfumes-grid").innerHTML = packEligible
+        .map((p) => {
+          const isPicked = selectedPackItems.includes(p.id);
+          return `
+            <button
+              onclick="togglePackPerfume('${p.id}')"
+              class="flex items-center gap-3 p-3 rounded-2xl border text-right transition ${
+                isPicked
+                  ? "bg-gold/15 border-gold shadow-[0_0_20px_rgba(212,175,55,0.2)]"
+                  : "bg-zinc-900/80 border-zinc-800 hover:border-gold/40"
+              }"
+            >
+              <div class="shrink-0 flex items-center justify-center">${renderBottleMedia(p, "pack")}</div>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-white truncate">${p.name}</p>
+                <p class="text-[10px] text-zinc-400 truncate">${p.subtitle}</p>
+                <span class="text-[10px] font-bold ${isPicked ? "text-gold" : "text-zinc-500"}">
+                  ${isPicked ? "✓ تم الاختيار" : "+ أضف للباك"}
+                </span>
+              </div>
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    function selectPackTier(tierId) {
+      selectedPackTier = CONFIG.packTiers.find((t) => t.id === tierId);
+      selectedPackItems = [];
+      renderPackBuilder();
+    }
+
+    function togglePackPerfume(id) {
+      const idx = selectedPackItems.indexOf(id);
+      if (idx > -1) {
+        selectedPackItems.splice(idx, 1);
+      } else {
+        if (selectedPackItems.length >= selectedPackTier.count) {
+          showToast(`لقد وصلت للحد الأقصى (${selectedPackTier.count} عطور)`);
+          return;
+        }
+        selectedPackItems.push(id);
+      }
+      renderPackBuilder();
+    }
+
+    document.getElementById("add-pack-btn").onclick = () => {
+      const names = selectedPackItems.map((id) => CONFIG.perfumes.find((p) => p.id === id).name);
+      cart.push({
+        key: `${selectedPackTier.id}-${selectedPackItems.join("-")}-${Date.now()}`,
+        name: selectedPackTier.label,
+        meta: names.join(" + "),
+        price: selectedPackTier.price,
+        qty: 1,
+      });
+      selectedPackItems = [];
+      renderPackBuilder();
+      updateCartUI();
+      showToast(`تمت إضافة ${selectedPackTier.label} للسلة!`);
+      openCart();
+    };
+
+    // --- 4. Cart & WhatsApp Checkout ---
+    function addSingleToCart(id) {
+      const p = CONFIG.perfumes.find((x) => x.id === id);
+      const existing = cart.find((i) => i.key === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ key: id, name: p.name, meta: p.brand, price: p.price, qty: 1 });
+      updateCartUI();
+      showToast(`تمت إضافة ${p.name} للسلة`);
+    }
+
+    function changeCartQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      const totalPrice = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+      document.getElementById("cart-badge").textContent = totalQty;
+      document.getElementById("cart-subtotal").textContent = `${totalPrice.toLocaleString()} دج`;
+      document.getElementById("cart-total").textContent = `${totalPrice.toLocaleString()} دج`;
+
+      const list = document.getElementById("cart-items-list");
+      const emptyBox = document.getElementById("empty-cart-box");
+      const form = document.getElementById("checkout-form");
+      const footer = document.getElementById("cart-footer");
+
+      if (cart.length === 0) {
+        list.innerHTML = "";
+        emptyBox.classList.remove("hidden");
+        form.classList.add("hidden");
+        footer.classList.add("hidden");
+        return;
+      }
+
+      emptyBox.classList.add("hidden");
+      form.classList.remove("hidden");
+      footer.classList.remove("hidden");
+
+      list.innerHTML = cart
+        .map(
+          (i, idx) => `
+          <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h4 class="text-sm font-bold text-gold-light truncate">${i.name}</h4>
+              <p class="text-[11px] text-zinc-400 leading-snug mt-0.5">${i.meta}</p>
+              <p class="text-xs font-extrabold text-gold mt-1">${i.price.toLocaleString()} دج</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="changeCartQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-gold hover:text-obsidian font-bold transition">-</button>
+              <span class="w-5 text-center text-sm font-bold">${i.qty}</span>
+              <button onclick="changeCartQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-gold hover:text-obsidian font-bold transition">+</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    const cartDrawer = document.getElementById("cart-drawer");
+    const cartOverlay = document.getElementById("cart-overlay");
+    function openCart() {
+      cartOverlay.classList.remove("hidden");
+      setTimeout(() => {
+        cartOverlay.classList.remove("opacity-0");
+        cartDrawer.classList.remove("-translate-x-full");
+      }, 10);
+    }
+    function closeCart() {
+      cartOverlay.classList.add("opacity-0");
+      cartDrawer.classList.add("-translate-x-full");
+      setTimeout(() => cartOverlay.classList.add("hidden"), 300);
+    }
+    document.getElementById("open-cart-btn").onclick = openCart;
+    document.getElementById("close-cart-btn").onclick = closeCart;
+    cartOverlay.onclick = closeCart;
+
+    document.getElementById("whatsapp-submit-btn").onclick = () => {
+      const name = document.getElementById("cust-name").value.trim();
+      const phone = document.getElementById("cust-phone").value.trim();
+      const wilaya = document.getElementById("cust-wilaya").value;
+      const commune = document.getElementById("cust-commune").value.trim();
+      const deliveryType = document.querySelector('input[name="delivery-type"]:checked').value;
+
+      if (!name || !phone || !commune) {
+        showToast("الرجاء ملء الاسم، الهاتف، والبلدية أولاً");
+        return;
+      }
+
+      const itemsText = cart
+        .map((i) => `• ${i.name} (${i.meta}) × ${i.qty} = ${(i.price * i.qty).toLocaleString()} دج`)
+        .join("\n");
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+      const msg =
+        `✨ *طلب جديد من موقع ${CONFIG.storeName}*\n` +
+        `━━━━━━━━━━━━━━━\n` +
+        `${itemsText}\n` +
+        `━━━━━━━━━━━━━━━\n` +
+        `💰 *المجموع (بدون التوصيل):* ${total.toLocaleString()} دج\n\n` +
+        `👤 *الاسم:* ${name}\n` +
+        `📞 *الهاتف:* ${phone}\n` +
+        `📍 *الولاية:* ${wilaya}\n` +
+        `🏠 *البلدية/العنوان:* ${commune}\n` +
+        `🚚 *نوع التوصيل:* ${deliveryType}`;
+
+      window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+    };
+
+    // Toast Helper
+    let toastTimeout;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("visible");
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Golden Mist Canvas Particles
+    const canvas = document.getElementById("mist-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    function initMist() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      particles = Array.from({ length: 42 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.6,
+        vy: Math.random() * 0.35 + 0.12,
+        a: Math.random() * 0.45 + 0.15,
+      }));
+    }
+    function animateMist() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => {
+        p.y -= p.vy;
+        if (p.y < -10) {
+          p.y = canvas.height + 10;
+          p.x = Math.random() * canvas.width;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(212, 175, 55, ${p.a})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(animateMist);
+    }
+
+    // Boot
+    window.addEventListener("resize", initMist);
+    initMist();
+    animateMist();
+    renderCatalog();
+    renderPackBuilder();
+  </script>
+</body>
+</html>
